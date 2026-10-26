@@ -38,6 +38,12 @@ Acesse o projeto em:
 
 O servidor tentará iniciar o PHP integrado. Se o PHP não estiver disponível, ele serve apenas os arquivos estáticos.
 
+## Deploy na Vercel
+
+Importe este repositório na Vercel. A configuração em `vercel.json` executa `npm run build` e publica somente o frontend estático gerado em `public/`, sem expor os arquivos PHP ou SQL.
+
+Os endpoints em `php/` não são executados pela Vercel nesta configuração. Para habilitar registros e consultas ao banco em produção, hospede a API PHP e o banco em um serviço compatível e configure `OrtoAppApi.BASE` em `scripts/api.js` com a URL da API.
+
 ### Passo 3: Validar o projeto
 ```bash
 npm run build

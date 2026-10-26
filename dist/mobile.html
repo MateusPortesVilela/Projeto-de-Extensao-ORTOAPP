@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORTOAPP - Versão Mobile</title>
+  <link rel="stylesheet" href="style/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body id="porteiro-mobile">
+
+  <!-- ================= LOGIN MOBILE ================= -->
+  <div id="login-screen" class="login-screen login-screen-mobile">
+    <div class="login-card">
+      <div class="login-logo">
+        <i class="fa-solid fa-bone"></i>
+        <h1>ORTOAPP</h1>
+        <p>Acompanhamento ortopédico</p>
+      </div>
+      <form id="login-form" class="login-form">
+        <label for="login-email">E-mail</label>
+        <input type="email" id="login-email" placeholder="seu@email.com" required>
+        <label for="login-password">Senha</label>
+        <input type="password" id="login-password" placeholder="••••••••" required>
+        <button type="submit" class="btn-primary btn-full">Entrar</button>
+      </form>
+      <p class="login-hint">Login simulado para demonstração.</p>
+    </div>
+  </div>
+
+  <div id="app-content" class="hidden">
+
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo-small">
+          <i class="fa-solid fa-bone"></i>
+        </div>
+      </div>
+      <div class="header-center">
+        <span class="app-title">ORTOAPP</span>
+      </div>
+      <div class="header-right">
+        <button id="logout-btn" class="profile-btn" type="button" title="Sair">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main">
+
+      <!-- Dashboard -->
+      <section id="dashboard" class="app-section app-section-home">
+        <div class="section-hero">
+          <h1>Olá, <span id="welcome-user">Paciente</span>!</h1>
+          <p>Seu acompanhamento ortopédico em um só lugar.</p>
+          <p id="api-status" class="api-status api-offline">Verificando banco...</p>
+        </div>
+
+        <div class="dashboard-summary mobile-summary">
+          <div class="summary-card">
+            <span class="summary-label">Dor atual</span>
+            <span class="summary-value" id="dashboard-pain">—</span>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">Registros</span>
+            <span class="summary-value" id="dashboard-count">0</span>
+          </div>
+        </div>
+
+        <p class="mobile-evolution" id="dashboard-evolution">Nenhum registro ainda.</p>
+
+        <div class="mobile-actions">
+          <button class="btn-primary btn-large" type="button" data-goto="registro">
+            <i class="fas fa-plus"></i> Registrar sintomas
+          </button>
+          <button class="btn-secondary btn-large" type="button" data-goto="historico">
+            <i class="fas fa-clock-rotate-left"></i> Ver histórico
+          </button>
+        </div>
+      </section>
+
+      <!-- Registro -->
+      <section id="registro" class="app-section" style="display: none;">
+        <h2>Registrar Dor</h2>
+        <p class="section-intro">Este app não faz diagnóstico.</p>
+
+        <form id="register-form" class="register-form mobile-form">
+          <div class="pain-container">
+            <label for="painRange">Nível de dor (0–10)</label>
+            <input type="range" min="0" max="10" value="0" id="painRange">
+            <h3 id="painValue">0</h3>
+            <p id="painFeedback">Sem dor</p>
+          </div>
+          <div class="form-group">
+            <label for="symptoms-input">Sintomas</label>
+            <input type="text" id="symptoms-input" placeholder="Ex.: dor lombar, rigidez" required>
+          </div>
+          <div class="form-group">
+            <label for="notes-input">Observações</label>
+            <textarea id="notes-input" resize="none" placeholder="Como você se sente hoje?"></textarea>
+          </div>
+          <button type="submit" class="btn-primary btn-full mb-5" style="margin-bottom: 70px;">Salvar</button>
+        </form>
+      </section>
+
+      <!-- Histórico -->
+      <section id="historico" class="app-section" style="display: none;">
+        <h2>Histórico</h2>
+
+        <div class="progress-card">
+          <div class="stat">
+            <span class="stat-value" id="counter-last-pain">0</span>
+            <span class="stat-label">Última dor</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="counter-records">0</span>
+            <span class="stat-label">Registros</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value evolution-stat" id="progress-evolution">—</span>
+            <span class="stat-label">Evolução</span>
+          </div>
+        </div>
+
+        <div id="history-list" class="history-list">
+          <p class="empty-state">Nenhum registro encontrado ainda.</p>
+        </div>
+      </section>
+
+      <!-- Orientações -->
+      <section id="orientacoes" class="app-section" style="display: none;">
+        <h2>Orientações</h2>
+        <p class="disclaimer-box">
+          <i class="fas fa-circle-info"></i>
+          Apoio educativo — <strong>não diagnostica doenças</strong>.
+        </p>
+        <div id="orientations-list" class="info-grid mobile-info"></div>
+      </section>
+
+      <!-- Progresso + Lembretes -->
+      <section id="progresso" class="app-section" style="display: none;">
+        <h2>Progresso</h2>
+
+        <div class="calendar-stats">
+          <div class="cal-stat-card">
+            <span class="cal-stat-value" id="cal-streak">0</span>
+            <span class="cal-stat-label"><i class="fas fa-fire"></i> Sequência</span>
+          </div>
+          <div class="cal-stat-card">
+            <span class="cal-stat-value" id="cal-total">0</span>
+            <span class="cal-stat-label"><i class="fas fa-check-circle"></i> Total</span>
+          </div>
+          <div class="cal-stat-card">
+            <span class="cal-stat-value" id="cal-frequency">0%</span>
+            <span class="cal-stat-label"><i class="fas fa-percent"></i> Frequência</span>
+          </div>
+        </div>
+
+        <div class="calendar-container">
+          <div class="calendar-header">
+            <button class="calendar-nav prev-month" type="button">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <h3 class="calendar-title"></h3>
+            <button class="calendar-nav next-month" type="button">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+          <div class="calendar-weekdays">
+            <div class="weekday">Dom</div>
+            <div class="weekday">Seg</div>
+            <div class="weekday">Ter</div>
+            <div class="weekday">Qua</div>
+            <div class="weekday">Qui</div>
+            <div class="weekday">Sex</div>
+            <div class="weekday">Sab</div>
+          </div>
+          <div class="calendar-grid" id="calendar-grid"></div>
+        </div>
+
+        <h2 class="subsection-title">Lembretes</h2>
+        <div id="reminders-list" class="reminders-list"></div>
+      </section>
+
+    </main>
+
+    <nav class="app-navbar">
+      <button class="nav-item active" data-section="dashboard" type="button">
+        <i class="fas fa-home"></i>
+        <span>Início</span>
+      </button>
+      <button class="nav-item" data-section="registro" type="button">
+        <i class="fas fa-plus-circle"></i>
+        <span>Registrar</span>
+      </button>
+      <button class="nav-item" data-section="historico" type="button">
+        <i class="fas fa-list"></i>
+        <span>Histórico</span>
+      </button>
+      <button class="nav-item" data-section="orientacoes" type="button">
+        <i class="fas fa-book-medical"></i>
+        <span>Orientações</span>
+      </button>
+      <button class="nav-item" data-section="progresso" type="button">
+        <i class="fas fa-chart-line"></i>
+        <span>Progresso</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="scripts/mobile-redirect.js"></script>
+  <script src="scripts/app-navigation.js"></script>
+  <script src="scripts/api.js"></script>
+  <script src="scripts/ortoapp-core.js"></script>
+  <script src="scripts/progress-calendar.js"></script>
+
+</body>
+
+</html>
